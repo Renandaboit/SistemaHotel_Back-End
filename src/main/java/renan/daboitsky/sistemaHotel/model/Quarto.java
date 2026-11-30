@@ -34,7 +34,8 @@ public class Quarto {
     @Enumerated(EnumType.STRING)
     private StatusQuarto statusQuarto;
 
-    @OneToMany(mappedBy = "quarto")
+    @OneToMany(mappedBy = "quarto", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private List<Imagem> imagens = new ArrayList<>();
 
     @OneToMany(mappedBy = "quarto")

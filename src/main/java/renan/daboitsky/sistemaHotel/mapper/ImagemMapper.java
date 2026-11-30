@@ -13,7 +13,8 @@ public class ImagemMapper {
     public Imagem toEntity(ImagemRequest request, Quarto quarto) {
         return Imagem.builder()
                 .id(request.quartoId())
-                .url(request.url())
+                .arquivo(request.arquivo())
+                .tipoArquivo(request.tipoArquivo())
                 .quarto(quarto)
                 .build();
     }
@@ -21,7 +22,9 @@ public class ImagemMapper {
     public ImagemResponse toResponse(Imagem imagem) {
         return new ImagemResponse(
                 imagem.getId(),
-                imagem.getUrl(),
+                imagem.getArquivo(),
+                imagem.getTipoArquivo(),
+                "/sistemahotel/v1.0/quarto/" + imagem.getQuarto().getId() + "/imagens/" + imagem.getId(),
                 imagem.getQuarto().getId()
         );
     }

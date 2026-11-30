@@ -10,13 +10,19 @@ import java.util.List;
 
 @Component
 public class QuartoMapper {
+
+    private final ImagemMapper imagemMapper;
+
+    public QuartoMapper(ImagemMapper imagemMapper) {
+        this.imagemMapper = imagemMapper;
+    }
+
     public Quarto toEntity(QuartoRequest request) {
         return Quarto.builder()
                 .numero(request.numero())
                 .tipo(request.tipo())
                 .capacidade(request.capacidade())
                 .preco(request.preco())
-                .imagens(request.imagens())
                 .build();
     }
 
@@ -28,7 +34,7 @@ public class QuartoMapper {
                 quarto.getCapacidade(),
                 quarto.getPreco(),
                 quarto.getStatusQuarto(),
-                quarto.getImagens()
+                imagemMapper.toResponseList(quarto.getImagens())
         );
     }
 
@@ -42,6 +48,5 @@ public class QuartoMapper {
         quarto.setCapacidade(request.capacidade());
         quarto.setPreco(request.preco());
         quarto.setStatusQuarto(request.status());
-        quarto.setImagens(request.imagens());
     }
 }

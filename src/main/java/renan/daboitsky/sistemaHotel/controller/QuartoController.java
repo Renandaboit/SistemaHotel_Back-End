@@ -1,13 +1,16 @@
 package renan.daboitsky.sistemaHotel.controller;
 
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import renan.daboitsky.sistemaHotel.dto.quarto.QuartoRequest;
 import renan.daboitsky.sistemaHotel.dto.quarto.QuartoResponse;
 import renan.daboitsky.sistemaHotel.dto.quarto.QuartoUpdateRequest;
 import renan.daboitsky.sistemaHotel.service.QuartoService;
 
+import java.io.IOException;
 import java.net.URI;
 import java.util.List;
 
@@ -27,14 +30,19 @@ public class QuartoController {
         return ResponseEntity.ok(service.listar());
     }
 
+    @GetMapping("/disponiveis")
+    public ResponseEntity<List<QuartoResponse>> listarDisponiveis() {
+        return ResponseEntity.ok(service.listarDisponiveis());
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<QuartoResponse> buscar(@PathVariable Long id) {
         return ResponseEntity.ok(service.buscar(id));
     }
 
-    @PostMapping
-    public ResponseEntity<QuartoResponse> cadastrar(@RequestBody QuartoRequest request) {
-        QuartoResponse quarto = service.cadastrar(request);
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<QuartoResponse> cadastrar(@RequestPart("quarto") QuartoRequest request, @RequestPart("imagens") List<MultipartFile> imagens) throws IOException {
+        QuartoResponse quarto = service.cadastrar(request, imagens);
 
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")

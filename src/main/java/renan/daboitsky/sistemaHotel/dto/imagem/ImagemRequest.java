@@ -1,6 +1,7 @@
 package renan.daboitsky.sistemaHotel.dto.imagem;
 
 public record ImagemRequest(
-        String url,
+        byte[] arquivo,
+        String tipoArquivo,
         Long quartoId
 ) {}

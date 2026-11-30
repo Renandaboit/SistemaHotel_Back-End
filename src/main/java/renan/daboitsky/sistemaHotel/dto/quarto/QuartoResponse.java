@@ -1,8 +1,8 @@
 package renan.daboitsky.sistemaHotel.dto.quarto;
 
+import renan.daboitsky.sistemaHotel.dto.imagem.ImagemResponse;
 import renan.daboitsky.sistemaHotel.enums.StatusQuarto;
 import renan.daboitsky.sistemaHotel.enums.TipoQuarto;
-import renan.daboitsky.sistemaHotel.model.Imagem;
 
 import java.util.List;
 
@@ -13,5 +13,5 @@ public record QuartoResponse(
         Integer capacidade,
         Double preco,
         StatusQuarto status,
-        List<Imagem> imagens
+        List<ImagemResponse> imagens
 ) {}

@@ -14,7 +14,12 @@ public class Imagem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String url;
+    @Lob
+    @Column(nullable = false, columnDefinition = "MEDIUMBLOB")
+    private byte[] arquivo;
+
+    @Column(name = "tipo_arquivo")
+    private String tipoArquivo;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_quarto", nullable = false)
